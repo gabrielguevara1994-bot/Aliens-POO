@@ -10,12 +10,17 @@ public class Aliens {
 	private double precioExtremidad;
 	private double precioOjo;
 	private double precioCuerpo;
+	private double precioTotal;
+
+	public double getPrecioTotal() {
+		return precioTotal;
+	}
 
 	public Aliens(int tamanio, String color) {
-		if (tamanio > 5) {
-			this.tamanio = 5;
-		} else if (tamanio > 30) {
+		if (tamanio > 30) {
 			this.tamanio = 30;
+		} else if (tamanio < 5) {
+			this.tamanio = 5;
 		} else {
 			this.tamanio = tamanio;
 		}
@@ -24,6 +29,8 @@ public class Aliens {
 		this.precioCuerpo = this.tamanio * 0.20;
 		this.precioExtremidad = this.tamanio * 0.10;
 		this.precioOjo = this.tamanio * 0.05;
+
+		this.calcularPrecioTotal();
 
 	}
 
@@ -71,6 +78,7 @@ public class Aliens {
 		int totalExtremidades = this.numeroBrazos + this.numeroPies;
 		if (totalExtremidades <= 10) {
 			this.numeroBrazos = this.numeroBrazos + cantidadBrazos;
+			this.calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -81,11 +89,39 @@ public class Aliens {
 		int totalExtremidades = this.numeroBrazos + this.numeroPies;
 		if (totalExtremidades <= 10) {
 			this.numeroPies = this.numeroPies + cantidadPies;
+			this.calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
 		}
 	}
-	
+
+	public boolean agregarOjos(int cantidadOjos) {
+		int maxOjos = 0;
+
+		if (this.tamanio >= 5 && this.tamanio <= 10) {
+			maxOjos = 3;
+		} else if (this.tamanio > 10 && this.tamanio <= 20) {
+			maxOjos = 5;
+		} else if (this.tamanio > 20 && this.tamanio <= 30) {
+			maxOjos = 7;
+		}
+
+		int totalOjos = this.numeroOjos + cantidadOjos;
+
+		if (totalOjos <= maxOjos) {
+			this.numeroOjos += cantidadOjos;
+			this.calcularPrecioTotal();
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	public void calcularPrecioTotal() {
+		int totalExtremidades = this.numeroBrazos + this.numeroPies;
+		this.precioTotal = this.precioCuerpo + (totalExtremidades * this.precioExtremidad)
+				+ (this.numeroOjos * this.precioOjo);
+	}
 
 }
